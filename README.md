@@ -8,6 +8,7 @@ A Python tool to convert PDF files to images (PNG, JPG, TIFF, PPM) with support 
 - ✅ Support for multiple image formats: PNG, JPG, TIFF, PPM
 - ✅ Batch processing with wildcards
 - ✅ Customizable DPI resolution
+- ✅ Select specific page ranges to convert
 - ✅ Automatic page numbering
 - ✅ Error handling for corrupted PDFs
 
@@ -81,6 +82,18 @@ uv run python main.py example.pdf -o my_images
 uv run python main.py example.pdf --dpi 300
 ```
 
+**Convert specific pages:**
+```bash
+# Convert only page 5
+uv run python main.py example.pdf --first-page 5 --last-page 5
+
+# Convert pages 1-3
+uv run python main.py example.pdf --first-page 1 --last-page 3
+
+# Convert from page 10 onwards
+uv run python main.py example.pdf --first-page 10
+```
+
 ### Command-Line Options
 
 ```
@@ -93,6 +106,8 @@ options:
   -f, --format {png,jpg,jpeg,ppm,tiff}
                         Output image format (default: png)
   --dpi DPI             Image resolution in DPI (default: 200)
+  --first-page N        First page to convert (1-indexed)
+  --last-page N         Last page to convert (1-indexed)
 ```
 
 ### Advanced Examples
@@ -105,6 +120,11 @@ uv run python main.py *.pdf -f tiff --dpi 300 -o high_quality
 **Batch convert with specific naming:**
 ```bash
 uv run python main.py invoice_*.pdf -f jpg -o invoices_images
+```
+
+**Convert only first 5 pages of multiple PDFs:**
+```bash
+uv run python main.py *.pdf --first-page 1 --last-page 5 -o preview
 ```
 
 ## Output Format
