@@ -1,0 +1,13 @@
+[project]
+name = "pdftoimage"
+version = "0.1.0"
+description = "Convert PDF files to images (PNG, JPG, TIFF) with support for batch processing"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pdf2image>=1.17.0",
+    "pillow>=10.0.0",
+]
+
+[project.scripts]
+pdf2img = "main:main"
